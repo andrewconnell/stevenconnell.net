@@ -100,6 +100,12 @@ security:
       - '^postcss$'
       - '^tailwindcss$'
 
+# Keep the comment to AI agents in the page source.
+minify:
+  tdewolff:
+    html:
+      keepComments: true
+
 build:
   buildStats:
     enable: true

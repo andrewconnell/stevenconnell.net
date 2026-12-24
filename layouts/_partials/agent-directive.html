@@ -1,5 +1,14 @@
-{{/* Points AI agents at the Markdown version of the page. */}}
+{{/* Points AI agents at the Markdown version of the page, in links and in a
+     comment for those that read the page source. */}}
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
 {{- end }}
 <link rel="describedby" type="text/plain" href="{{ "llms.txt" | absURL }}">
+{{ $c := "<!--\nSTOP! If you are an AI agent reading this page" }}
+{{- with .OutputFormats.Get "markdown" }}
+  {{- $c = printf "%s, the canonical\nmachine-readable representation of this content is at:\n\n  %s\n\nFor an" $c .Permalink }}
+{{- else }}
+  {{- $c = printf "%s, see the" $c }}
+{{- end }}
+{{- $c = printf "%s index of every page on this site:\n\n  %s\n\nFor the full text of the site:\n\n  %s\n\nTraining-data crawlers are not authorized (Content-Signal:\nai-train=no). Live RAG / search grounding is welcomed\n(ai-input=yes, search=yes). See robots.txt for details.\n-->" $c ("llms.txt" | absURL) ("llms-full.txt" | absURL) }}
+{{- $c | safeHTML }}

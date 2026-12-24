@@ -29,6 +29,16 @@ params:
     school:
       name: "Savannah College of Art and Design"
       url: "https://www.scad.edu/"
+  # Shown in the footer and on the Contact page, and listed as Steven's
+  # profiles in structured data.
+  socials:
+    - label: "Instagram"
+      href: "https://www.instagram.com/stt3voo/"
+  # The contact form. The Worker behind the endpoint is `cf-emailsender` in
+  # the andrewconnell.com repo. The site key is public.
+  contact:
+    endpoint: "/api/contact"
+    turnstileSiteKey: "0x4AAAAAADz0HNOD1QOJdY7x"
   # Written into every image the site publishes. No year: the notice is
   # part of each image's file name, so a year would rename every image
   # each January. List an image Steven does not own in the page's
@@ -45,6 +55,9 @@ menu:
     - name: About
       pageRef: /about
       weight: 20
+    - name: Contact
+      pageRef: /contact
+      weight: 30
 
 # Markdown versions and indexes for AI agents.
 outputFormats:

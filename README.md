@@ -30,6 +30,12 @@ npm run build      # production build to ./public
 - `static/CNAME` — custom domain marker for GitHub Pages.
 - `.github/workflows/deploy.yml` — CI build + deploy.
 
+## Contact form
+
+`layouts/_partials/contact-form.html` and `assets/js/contact-form.js` post to `/api/contact`. Cloudflare sends that path to the `cf-emailsender` Worker in the [andrewconnell.com repo](https://github.com/andrewconnell/andrewconnell.com), which checks the message and emails it. The recipient's address is a setting there. Do not add it to this repo, which is public.
+
+The local server has no `/api/contact`, so a message sent from `localhost` fails.
+
 ## Image copyright
 
 The build writes the notice from `params.imageCopyright` in `hugo.yaml` into every image it resizes. Full-size originals are not published.
@@ -93,7 +99,6 @@ scripts/cloudflare-rules.py --apply   # change it
 
 ## Roadmap
 
-- Add Steven's bio details and portrait to `content/about/index.md`.
-- Add Steven's real email and socials to `content/contact.md`, set `draft: false`, and restore the Contact entry in the `hugo.yaml` menu.
+- Add Steven's bio details to `content/about/index.md`.
 - Add remaining projects with `hugo new work/<slug>/index.md` (see `archetypes/work.md`).
 - At launch: set `params.noindex: false` in `hugo.yaml` to go public.

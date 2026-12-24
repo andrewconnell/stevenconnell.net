@@ -30,6 +30,19 @@ npm run build      # production build to ./public
 - `static/CNAME` — custom domain marker for GitHub Pages.
 - `.github/workflows/deploy.yml` — CI build + deploy.
 
+## Image copyright
+
+The build writes the notice from `params.imageCopyright` in `hugo.yaml` into every image it resizes. Full-size originals are not published.
+
+List an image Steven does not own in the page's front matter, by file name or glob. A pattern that matches no image fails the build.
+
+```yaml
+imagesNotMine:
+  - "photo.jpg"
+```
+
+The deploy workflow runs `scripts/verify-image-copyright.py`, which fails if a published image has no notice. When you list an image in `imagesNotMine`, also pass the start of its file name to that script in `.github/workflows/deploy.yml`.
+
 ## Deployment (GitHub Pages)
 
 Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds with Hugo and publishes to GitHub Pages.

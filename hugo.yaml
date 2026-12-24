@@ -11,12 +11,25 @@ disableKinds:
   - taxonomy
   - term
 
+# Publish only the resized images, not the full-size originals: originals
+# carry no copyright notice, and no page links to them.
+cascade:
+  build:
+    publishResources: false
+
 params:
   description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
   tagline: "Fashion designer."
   # Hidden while the design is in progress: adds a noindex meta tag and makes
   # robots.txt disallow all crawlers. Set to false at launch to go public.
   noindex: true
+  # Written into every image the site publishes. No year: the notice is
+  # part of each image's file name, so a year would rename every image
+  # each January. List an image Steven does not own in the page's
+  # `imagesNotMine` front matter.
+  imageCopyright:
+    notice: "© Steven Connell"
+    creator: "Steven Connell"
 
 menu:
   main:

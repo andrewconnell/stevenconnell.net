@@ -1,0 +1,17 @@
+{{/* Returns false when the page's `imagesNotMine` front matter lists the
+     image, by file name or glob. A pattern that matches no image fails the
+     build, so a typo cannot put Steven's notice on someone else's work.
+     Params: image (resource), page (the page whose bundle holds it). */}}
+{{- $image := .image -}}
+{{- $page := .page -}}
+{{- $ours := true -}}
+{{- range $page.Params.imagesNotMine -}}
+  {{- $matches := ($page.Resources.ByType "image").Match . -}}
+  {{- if not $matches -}}
+    {{- errorf "%s: imagesNotMine pattern %q matches no image in the page bundle" $page.File.Path . -}}
+  {{- end -}}
+  {{- range $matches -}}
+    {{- if eq .Name $image.Name -}}{{- $ours = false -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ours -}}

@@ -1,0 +1,14 @@
+{{/* Resizes or crops an image and writes the site's copyright and creator
+     into the result. Use it for every image the site shows, instead of
+     calling .Resize or .Fill directly.
+     Params: image (resource), spec (an images.Process spec, such as
+     "resize 800x webp q82"), page (the page whose bundle holds it).
+     The resize and the metadata share one .Filter call, so the picture is
+     only compressed once. */}}
+{{- $filters := slice (images.Process .spec) -}}
+{{- with site.Params.imageCopyright -}}
+  {{- if partial "func/image-is-ours.html" (dict "image" $.image "page" $.page) -}}
+    {{- $filters = $filters | append (images.Meta (dict "copyright" .notice "creator" .creator)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return .image.Filter $filters -}}

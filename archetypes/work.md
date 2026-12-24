@@ -11,6 +11,11 @@ cover: "cover.jpg"    # required — index card + default lede image
 featured: false        # surface on the home "Selected Work" grid
 weight: 100            # lower = earlier
 
+# Images Steven does not own, by file name or glob. The site leaves his
+# copyright notice off them.
+# imagesNotMine:
+#   - "photo.jpg"
+
 # Credits — rendered in order by the MetaList. Keep only rows that apply.
 # See /HUGO.md in the design system for the full schema.
 credits:

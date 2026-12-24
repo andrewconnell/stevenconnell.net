@@ -1,4 +1,5 @@
 {{- $res := .res -}}
+{{- $page := .page -}}
 {{- $ratio := .ratio | default "natural" -}}
 {{- $sizes := .sizes | default "100vw" -}}
 {{- $alt := .alt | default "" -}}
@@ -19,21 +20,23 @@
     {{- if le $w $res.Width -}}
       {{- if ne $ratio "natural" -}}
         {{- $h := math.Round (div (mul $w $rh) $rw) | int -}}
-        {{- $iw := $res.Fill (printf "%dx%d Smart webp q82" $w $h) -}}
-        {{- $ij := $res.Fill (printf "%dx%d Smart q82" $w $h) -}}
+        {{- $iw := partial "func/process-image.html" (dict "image" $res "page" $page "spec" (printf "fill %dx%d smart webp q82" $w $h)) -}}
+        {{- $ij := partial "func/process-image.html" (dict "image" $res "page" $page "spec" (printf "fill %dx%d smart q82" $w $h)) -}}
         {{- $webp = $webp | append (printf "%s %dw" $iw.RelPermalink $w) -}}
         {{- $jpg = $jpg | append (printf "%s %dw" $ij.RelPermalink $w) -}}
         {{- $fallback = $ij -}}
       {{- else -}}
-        {{- $iw := $res.Resize (printf "%dx webp q82" $w) -}}
-        {{- $ij := $res.Resize (printf "%dx q82" $w) -}}
+        {{- $iw := partial "func/process-image.html" (dict "image" $res "page" $page "spec" (printf "resize %dx webp q82" $w)) -}}
+        {{- $ij := partial "func/process-image.html" (dict "image" $res "page" $page "spec" (printf "resize %dx q82" $w)) -}}
         {{- $webp = $webp | append (printf "%s %dw" $iw.RelPermalink $w) -}}
         {{- $jpg = $jpg | append (printf "%s %dw" $ij.RelPermalink $w) -}}
         {{- $fallback = $ij -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
-  {{- if not $fallback -}}{{- $fallback = $res -}}{{- end -}}
+  {{- if not $fallback -}}
+    {{- $fallback = partial "func/process-image.html" (dict "image" $res "page" $page "spec" (printf "resize %dx q82" $res.Width)) -}}
+  {{- end -}}
   <picture>
     <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
     <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpg ", " }}" sizes="{{ $sizes }}"

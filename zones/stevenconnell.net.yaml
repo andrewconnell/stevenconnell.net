@@ -11,8 +11,72 @@ records:
     content: 72.15.222.39
     proxied: true
     ttl: 1
-    managed: false
-    protected: imported, not yet reviewed
+    managed: true
+    state: absent
+
+  - name: "@"
+    type: A
+    content: 185.199.108.153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: A
+    content: 185.199.109.153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: A
+    content: 185.199.110.153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: A
+    content: 185.199.111.153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: AAAA
+    content: 2606:50c0:8000::153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: AAAA
+    content: 2606:50c0:8001::153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: AAAA
+    content: 2606:50c0:8002::153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
+
+  - name: "@"
+    type: AAAA
+    content: 2606:50c0:8003::153
+    proxied: false
+    ttl: 1
+    comment: GitHub Pages
+    managed: true
 
   - name: "@"
     type: MX
@@ -143,8 +207,8 @@ records:
 
   - name: www
     type: CNAME
-    content: stevenconnell.net
-    proxied: true
+    content: andrewconnell.github.io
+    proxied: false
     ttl: 1
-    managed: false
-    protected: imported, not yet reviewed
+    comment: GitHub Pages, redirects to the apex
+    managed: true

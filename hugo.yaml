@@ -23,6 +23,12 @@ params:
   # Hidden while the design is in progress: adds a noindex meta tag and makes
   # robots.txt disallow all crawlers. Set to false at launch to go public.
   noindex: true
+  # Facts for structured data. Keep them in step with the About page.
+  person:
+    jobTitle: "Fashion designer"
+    school:
+      name: "Savannah College of Art and Design"
+      url: "https://www.scad.edu/"
   # Written into every image the site publishes. No year: the notice is
   # part of each image's file name, so a year would rename every image
   # each January. List an image Steven does not own in the page's

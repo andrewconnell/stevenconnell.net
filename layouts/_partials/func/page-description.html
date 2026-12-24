@@ -1,0 +1,3 @@
+{{/* The page's description: front matter description, then summary, then
+     the site default. Plain text. */}}
+{{- return (or .Description .RawSummary site.Params.description | plainify) -}}

@@ -160,8 +160,19 @@ records:
       weight: 1
     ttl: 3600
     comment: M365 - Skype for Business - user to user communication - aconn.me/KIMPc4
-    managed: false
-    protected: imported, not yet reviewed
+    managed: true
+    state: absent
+
+  - name: _sipfederationtls._tcp
+    type: SRV
+    data:
+      port: 5061
+      priority: 100
+      target: sipfed.online.lync.com
+      weight: 1
+    ttl: 3600
+    comment: M365 - Teams - SIP federation with external users - aconn.me/KIMPc4
+    managed: true
 
   - name: autodiscover
     type: CNAME

@@ -13,7 +13,9 @@
     {{- with $p.Resources.GetMatch $name -}}
       {{- $alt := $p.Title -}}
       {{- if eq $p.Layout "about" -}}{{- $alt = printf "Portrait of %s" site.Title -}}{{- end -}}
-      {{- range where $p.Params.gallery "src" $name -}}{{- $alt = .alt | default $alt -}}{{- end -}}
+      {{- range $p.Params.gallery -}}
+        {{- if eq .src $name -}}{{- $alt = .alt | default $alt -}}{{- end -}}
+      {{- end -}}
       {{- $found = dict "image" . "page" $p "alt" $alt -}}
     {{- end -}}
   {{- end -}}

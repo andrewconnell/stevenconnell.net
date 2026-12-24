@@ -1,5 +1,5 @@
 baseURL: "https://stevenconnell.net/"
-languageCode: "en-us"
+locale: "en-us"
 title: "Steven Connell"
 
 # Hugo generates robots.txt from layouts/robots.txt.
@@ -27,7 +27,7 @@ menu:
       pageRef: /about
       weight: 20
 
-# Hugo 0.158+ no longer allows the Tailwind CLI by default.
+# Hugo no longer allows the Tailwind CLI by default.
 security:
   exec:
     allow:

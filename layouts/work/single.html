@@ -17,7 +17,7 @@
       <h1 class="font-serif font-light text-ink m-0 leading-[1.02]"
           style="font-size:clamp(2rem,8vw,var(--t-display));letter-spacing:var(--track-tight)">{{ .Title }}</h1>
     </div>
-    <p class="u-prose m-0">{{ .Params.summary }}</p>
+    <p class="u-prose m-0">{{ .RawSummary }}</p>
   </header>
 
   {{ with $cover }}

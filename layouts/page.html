@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="mx-auto max-w-[var(--max-prose)] px-[var(--page-margin)] py-[var(--s-8)]">
   <h1 class="font-serif font-light text-h1 leading-[1.15] text-ink m-0 mb-[var(--s-5)]">{{ .Title }}</h1>
-  {{ with .Params.summary }}<p class="u-caption mb-[var(--s-6)]">{{ . }}</p>{{ end }}
+  {{ with .RawSummary }}<p class="u-caption mb-[var(--s-6)]">{{ . }}</p>{{ end }}
   <div class="prose-serif">{{ .Content }}</div>
 </article>
 {{ end }}

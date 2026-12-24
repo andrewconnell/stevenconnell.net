@@ -2,11 +2,11 @@
 
 Portfolio site for Steven Connell — fashion designer, senior at Savannah College of Art & Design (SCAD).
 
-Built with [Hugo](https://gohugo.io) (extended) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
+Built with [Hugo](https://gohugo.io) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
 
 ## Prerequisites
 
-- [Hugo extended](https://gohugo.io/installation/) v0.157+
+- [Hugo](https://gohugo.io/installation/) v0.173.1+ (the version CI uses is in `.github/workflows/deploy.yml`)
 - Node.js 22+
 
 ## Local development

@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/andrewconnell/zonekeeper/v1/schema/zone.schema.json
+
+zone: stevenconnell.net
+zoneId: 8e3765dd92ffe3361fbd6a37b38ee4b6
+credential: default
+checks:
+  mail: present
+records:
+  - name: "@"
+    type: A
+    content: 72.15.222.39
+    proxied: true
+    ttl: 1
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: "@"
+    type: MX
+    content: stevenconnell-net.mail.protection.outlook.com
+    priority: 0
+    ttl: 1
+    managed: false
+    protected: delivers mail for the domain
+
+  - name: "@"
+    type: TXT
+    content: v=spf1 include:spf.protection.outlook.com -all
+    ttl: 1
+    comment: "[SPF] Microsoft 365 authorized email sender"
+    managed: false
+    protected: "SPF: authorizes mail senders"
+
+  - name: "@"
+    type: TXT
+    content: v=verifydomain MS=4337859
+    ttl: 1
+    comment: M365 domain validation
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: _dmarc
+    type: TXT
+    content: v=DMARC1; p=reject; pct=100; rua=mailto:f72b386eabc946bcb765119f890cfdf8@dmarc-reports.cloudflare.net
+    ttl: 1
+    comment: "[DMARC] How to handle email security failures & send reports to Cloudflare"
+    managed: false
+    protected: "DMARC: mail authentication policy"
+
+  - name: _domainconnect
+    type: CNAME
+    content: _domainconnect.gd.domaincontrol.com
+    proxied: false
+    ttl: 1
+    comment: Simplify DNS configuration - domainconnect.org
+    managed: false
+    protected: "Domain Connect: used by the DNS provider"
+
+  - name: _sip._tls
+    type: SRV
+    data:
+      port: 443
+      priority: 100
+      target: sipdir.online.lync.com
+      weight: 1
+    ttl: 3600
+    comment: M365 - Skype for Business - user to user communication - aconn.me/KIMPc4
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: _sipfederationtls
+    type: SRV
+    data:
+      port: 506
+      priority: 100
+      target: sipfed.online.lync.com
+      weight: 1
+    ttl: 3600
+    comment: M365 - Skype for Business - user to user communication - aconn.me/KIMPc4
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: autodiscover
+    type: CNAME
+    content: autodiscover.outlook.com
+    proxied: false
+    ttl: 1
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: enterpriseenrollment
+    type: CNAME
+    content: enterpriseenrollment-s.manage.microsoft.com
+    proxied: false
+    ttl: 3600
+    comment: M365 InTune & MDM - autodiscovery to enroll devices - sign-in & connect users - aconn.me/7YpFM7
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: enterpriseregistration
+    type: CNAME
+    content: enterpriseregistration.windows.net
+    proxied: false
+    ttl: 3600
+    comment: M365 InTune & MDM - autodiscovery to enroll devices - sign-in & connect users - aconn.me/7YpFM7
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: lyncdiscover
+    type: CNAME
+    content: webdir.online.lync.com
+    proxied: false
+    ttl: 3600
+    comment: M365 - Skype for Business - sign-in & connect users to service - aconn.me/KIMPc4
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: selector1._domainkey
+    type: CNAME
+    content: selector1-stevenconnell-net._domainkey.aconn.onmicrosoft.com
+    proxied: false
+    ttl: 3600
+    comment: "[DKIM] Microsoft 365 - encrypt signature in email header - aconn.me/GOxiKm"
+    managed: false
+    protected: DKIM key, usually rotated by the mail provider
+
+  - name: selector2._domainkey
+    type: CNAME
+    content: selector2-stevenconnell-net._domainkey.aconn.onmicrosoft.com
+    proxied: false
+    ttl: 3600
+    comment: "[DKIM] Microsoft 365 - encrypt signature in email header - aconn.me/GOxiKm"
+    managed: false
+    protected: DKIM key, usually rotated by the mail provider
+
+  - name: sip
+    type: CNAME
+    content: sipdir.online.lync.com
+    proxied: false
+    ttl: 3600
+    comment: M365 - Skype for Business - sign-in & connect users to service - aconn.me/KIMPc4
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: www
+    type: CNAME
+    content: stevenconnell.net
+    proxied: true
+    ttl: 1
+    managed: false
+    protected: imported, not yet reviewed

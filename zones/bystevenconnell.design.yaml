@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/andrewconnell/zonekeeper/v1/schema/zone.schema.json
+
+zone: bystevenconnell.design
+zoneId: a220d199c8bfd489897df4ddfcc482e4
+credential: default
+checks:
+  mail: present
+records:
+  - name: "@"
+    type: MX
+    content: bystevenconnell-design.mail.protection.outlook.com
+    priority: 0
+    ttl: 3600
+    comment: M365 email
+    managed: false
+    protected: delivers mail for the domain
+
+  - name: "@"
+    type: TXT
+    content: MS=ms12364200
+    ttl: 3600
+    comment: M365 custom domain
+    managed: false
+    protected: Microsoft domain verification
+
+  - name: "@"
+    type: TXT
+    content: v=spf1 include:spf.protection.outlook.com ~all
+    ttl: 3600
+    comment: "[SPF] Microsoft 365 authorized email sender"
+    managed: false
+    protected: "SPF: authorizes mail senders"
+
+  - name: autodiscover
+    type: CNAME
+    content: autodiscover.outlook.com
+    proxied: false
+    ttl: 3600
+    managed: false
+    protected: imported, not yet reviewed
+
+  - name: selector1._domainkey
+    type: CNAME
+    content: selector1-bystevenconnell-design._domainkey.aconn.a-v1.dkim.mail.microsoft
+    proxied: false
+    ttl: 3600
+    comment: "[DKIM] Microsoft 365 - encrypt signature in email header - aconn.me/GOxiKm"
+    managed: false
+    protected: DKIM key, usually rotated by the mail provider
+
+  - name: selector2._domainkey
+    type: CNAME
+    content: selector2-bystevenconnell-design._domainkey.aconn.a-v1.dkim.mail.microsoft
+    proxied: false
+    ttl: 3600
+    comment: "[DKIM] Microsoft 365 - encrypt signature in email header - aconn.me/GOxiKm"
+    managed: false
+    protected: DKIM key, usually rotated by the mail provider

@@ -17,7 +17,7 @@ records:
   - name: "@"
     type: A
     content: 185.199.108.153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -25,7 +25,7 @@ records:
   - name: "@"
     type: A
     content: 185.199.109.153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -33,7 +33,7 @@ records:
   - name: "@"
     type: A
     content: 185.199.110.153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -41,7 +41,7 @@ records:
   - name: "@"
     type: A
     content: 185.199.111.153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -49,7 +49,7 @@ records:
   - name: "@"
     type: AAAA
     content: 2606:50c0:8000::153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -57,7 +57,7 @@ records:
   - name: "@"
     type: AAAA
     content: 2606:50c0:8001::153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -65,7 +65,7 @@ records:
   - name: "@"
     type: AAAA
     content: 2606:50c0:8002::153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -73,7 +73,7 @@ records:
   - name: "@"
     type: AAAA
     content: 2606:50c0:8003::153
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages
     managed: true
@@ -208,7 +208,7 @@ records:
   - name: www
     type: CNAME
     content: andrewconnell.github.io
-    proxied: false
+    proxied: true
     ttl: 1
     comment: GitHub Pages, redirects to the apex
     managed: true

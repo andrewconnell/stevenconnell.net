@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="px-[var(--page-margin)]">
+  <div class="max-w-[640px] pt-[var(--s-8)] pb-[var(--s-9)]">
+    <p class="u-eyebrow mb-[var(--s-6)]">404</p>
+    <h1 class="font-serif font-light text-h1 leading-[1.15] text-ink m-0 mb-[var(--s-6)]">This page does not exist.</h1>
+    {{ with site.GetPage "/work" }}<a href="{{ .RelPermalink }}" class="u-label u-link u-tap text-ink">See the work</a>{{ end }}
+  </div>
+</section>
+{{ end }}

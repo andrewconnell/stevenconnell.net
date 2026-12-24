@@ -8,7 +8,7 @@
     {{ end }}
     <div class="relative z-[1] aspect-[4/5] bg-sunken overflow-hidden">
       {{ if $cover }}
-        {{ partial "img.html" (dict "res" $cover "page" . "ratio" "4/5" "alt" .Title
+        {{ partial "img.html" (dict "res" $cover "page" . "ratio" "4/5" "alt" ""
             "sizes" "(min-width:1025px) 30vw, (min-width:641px) 45vw, 90vw"
             "class" "w-full h-full object-cover block transition-[opacity] duration-[260ms] group-hover:opacity-[0.82]") }}
       {{ else }}

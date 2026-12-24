@@ -1,8 +1,10 @@
 <footer class="flex flex-wrap gap-[var(--s-4)] justify-between items-baseline px-[var(--page-margin)] py-[var(--s-6)] mt-[var(--s-9)] border-t border-line u-caption">
   <span style="letter-spacing:0.01em">© {{ now.Year }} {{ site.Title }}{{ with site.Params.location }} — {{ . }}{{ end }}</span>
-  <nav class="flex gap-[var(--s-5)]">
-    {{ range site.Params.socials }}
+  {{ with site.Params.socials }}
+  <nav aria-label="Social" class="flex gap-[var(--s-5)]">
+    {{ range . }}
       <a href="{{ .href }}" class="u-link u-tap">{{ .label }}</a>
     {{ end }}
   </nav>
+  {{ end }}
 </footer>

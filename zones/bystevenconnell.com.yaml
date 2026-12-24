@@ -7,6 +7,14 @@ checks:
   mail: present
 records:
   - name: "@"
+    type: A
+    content: 192.0.2.1
+    proxied: true
+    ttl: 1
+    comment: "Placeholder: a Cloudflare redirect rule sends visitors to stevenconnell.net - #5"
+    managed: true
+
+  - name: "@"
     type: MX
     content: bystevenconnell-com.mail.protection.outlook.com
     priority: 0
@@ -63,3 +71,11 @@ records:
     comment: "[DKIM] Microsoft 365 - encrypt signature in email header - aconn.me/GOxiKm"
     managed: false
     protected: DKIM key, usually rotated by the mail provider
+
+  - name: www
+    type: A
+    content: 192.0.2.1
+    proxied: true
+    ttl: 1
+    comment: "Placeholder: a Cloudflare redirect rule sends visitors to stevenconnell.net - #5"
+    managed: true

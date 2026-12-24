@@ -46,6 +46,36 @@ menu:
       pageRef: /about
       weight: 20
 
+# Markdown versions and indexes for AI agents.
+outputFormats:
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+    permalinkable: false
+  llmstxt:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  llmsfulltxt:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+  aicatalog:
+    mediaType: application/json
+    baseName: ai-catalog
+    path: .well-known
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [html, markdown, llmstxt, llmsfulltxt, aicatalog]
+  section: [html, markdown]
+  page: [html, markdown]
+
 # Hugo no longer allows the Tailwind CLI by default.
 security:
   exec:

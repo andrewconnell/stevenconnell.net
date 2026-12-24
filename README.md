@@ -43,6 +43,19 @@ imagesNotMine:
 
 The deploy workflow runs `scripts/verify-image-copyright.py`, which fails if a published image has no notice. When you list an image in `imagesNotMine`, also pass the start of its file name to that script in `.github/workflows/deploy.yml`.
 
+## Search engines and AI agents
+
+| What | Where it comes from |
+| --- | --- |
+| Canonical URL, Open Graph and Twitter tags | `layouts/_partials/social-meta.html` |
+| JSON-LD structured data | `layouts/_partials/json-ld.html`, with facts from `params.person` in `hugo.yaml` |
+| Markdown version of each page (`index.md`) | `layouts/all.markdown.md` |
+| `llms.txt` and `llms-full.txt` | `layouts/home.llmstxt.txt`, `layouts/home.llmsfulltxt.txt` |
+| `/.well-known/ai-catalog.json` | `layouts/home.aicatalog.json` |
+| `robots.txt` AI policy: search and live answers allowed, model training not | `data/aiCrawlers.yaml` |
+
+While `params.noindex` is `true`, `robots.txt` blocks every crawler and the AI policy is not written.
+
 ## Deployment (GitHub Pages)
 
 Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds with Hugo and publishes to GitHub Pages.

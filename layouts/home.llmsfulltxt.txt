@@ -1,0 +1,7 @@
+{{ $pages := slice . | append (site.GetPage "/work") | append (site.GetPage "/work").Pages.ByWeight | append (where site.RegularPages "Section" "ne" "work") -}}
+{{ range $i, $p := $pages }}{{ if $i }}
+---
+
+{{ end }}Source: {{ .Permalink }}
+
+{{ partial "markdown-page.md" . }}{{ end -}}

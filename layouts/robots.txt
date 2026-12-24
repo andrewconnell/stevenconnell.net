@@ -1,6 +1,20 @@
-User-agent: *
+Sitemap: {{ "sitemap.xml" | absURL }}
+
 {{ if site.Params.noindex -}}
+# Not launched yet: `params.noindex` in hugo.yaml.
+User-agent: *
 Disallow: /
 {{- else -}}
-Disallow:
+{{- $ai := hugo.Data.aiCrawlers -}}
+User-agent: *
+Content-Signal: {{ $ai.contentSignalPolicy }}
+Allow: /
+{{ range $ai.groups }}
+# {{ .comment }}
+{{- range .agents }}
+User-agent: {{ . }}
+{{- end }}
+Content-Signal: {{ .signal }}
+{{ .rule }}: /
+{{ end }}
 {{- end }}

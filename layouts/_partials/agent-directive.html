@@ -1,0 +1,5 @@
+{{/* Points AI agents at the Markdown version of the page. */}}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
+<link rel="describedby" type="text/plain" href="{{ "llms.txt" | absURL }}">

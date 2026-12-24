@@ -65,32 +65,31 @@ One-time repo setup:
 1. **Settings → Pages → Build and deployment → Source:** select **GitHub Actions**.
 2. **Settings → Pages → Custom domain:** enter `stevenconnell.net` and save. (The `static/CNAME` file keeps this set across deploys.)
 
-## Custom domain + Cloudflare (proxied, cached)
+## Domains and Cloudflare
 
-DNS is hosted at Cloudflare. Target: `stevenconnell.net` proxied through Cloudflare's edge in front of GitHub Pages.
+| What | Where it is set |
+| --- | --- |
+| DNS records for all four domains | `zones/*.yaml`. [Zonekeeper](https://github.com/andrewconnell/zonekeeper) comments a plan on each pull request and applies it on merge. |
+| Redirect rules and header rules | `scripts/cloudflare-rules.py`, run by hand |
+| SSL/TLS mode (**Full**) and DNSSEC | Cloudflare dashboard |
 
-**Recommended order (avoids the TLS redirect loop):**
+The SSL/TLS mode is **Full**, not **Full (strict)**: GitHub may not be able to renew its certificate behind the Cloudflare proxy, and strict mode would take the site down when the old one expires.
 
-1. In Cloudflare DNS, add the apex records pointing at GitHub Pages, initially **DNS only** (grey cloud):
+### Rules
 
-   | Type  | Name | Value               |
-   | ----- | ---- | ------------------- |
-   | A     | @    | 185.199.108.153     |
-   | A     | @    | 185.199.109.153     |
-   | A     | @    | 185.199.110.153     |
-   | A     | @    | 185.199.111.153     |
-   | AAAA  | @    | 2606:50c0:8000::153 |
-   | AAAA  | @    | 2606:50c0:8001::153 |
-   | AAAA  | @    | 2606:50c0:8002::153 |
-   | AAAA  | @    | 2606:50c0:8003::153 |
-   | CNAME | www  | stevenconnell.net   |
+`scripts/cloudflare-rules.py` creates or updates these rules, and leaves every other rule alone:
 
-2. Wait until **GitHub → Settings → Pages** shows the certificate issued for `stevenconnell.net`, then enable **Enforce HTTPS** there.
-3. Switch the apex records to **Proxied** (orange cloud) in Cloudflare.
-4. In Cloudflare **SSL/TLS**, set the encryption mode to **Full** and enable **Always Use HTTPS**.
-5. Add a cache rule for fingerprinted assets (`/css/*` and `/js/*`): cache eligible, long edge TTL — safe because Hugo fingerprints filenames.
+- `bystevenconnell.com`, `.net` and `.design`, with and without `www`: every address redirects (301) to the `stevenconnell.net` home page.
+- A request that accepts `text/markdown` and not `text/html` gets the page's `index.md`.
+- Pages send `Vary: Accept`, and the home page sends `Link` headers for `llms.txt` and `llms-full.txt`.
 
-> **Why this order:** enabling the Cloudflare proxy + Full (strict) before GitHub has issued its certificate causes an HTTPS redirect loop. Let GitHub issue the cert over DNS-only first, then turn on the proxy.
+To run it, create a Cloudflare API token with **Zone > Zone > Read**, **Zone > Single Redirect > Edit** and **Zone > Transform Rules > Edit** on the four zones.
+
+```bash
+read -rs CLOUDFLARE_API_TOKEN && export CLOUDFLARE_API_TOKEN
+scripts/cloudflare-rules.py           # show what would change
+scripts/cloudflare-rules.py --apply   # change it
+```
 
 ## Roadmap
 

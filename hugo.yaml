@@ -98,6 +98,8 @@ module:
   mounts:
     - source: assets
       target: assets
+    - source: static
+      target: static
     - source: assets/fonts
       target: static/fonts
     - disableWatch: true

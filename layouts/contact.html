@@ -3,15 +3,14 @@
   <div class="max-w-[640px] pt-[var(--s-8)] pb-[var(--s-9)]">
     <h1 class="u-eyebrow mb-[var(--s-6)]">Contact</h1>
     {{ with .Content }}<div class="u-prose mb-[var(--s-7)]" style="max-width:34ch">{{ . }}</div>{{ end }}
-    {{ with .Params.email }}
-      <a href="mailto:{{ . }}"
-         class="font-serif font-light text-h2 leading-[1.1] text-ink no-underline inline-block pb-[4px] border-b border-line-strong u-link u-tap">{{ . }}</a>
-    {{ end }}
-    <div class="mt-[var(--s-7)] flex gap-[var(--s-6)]">
-      {{ range .Params.socials }}
+    {{ partial "contact-form.html" . }}
+    {{ with site.Params.socials }}
+    <div class="mt-[var(--s-8)] flex gap-[var(--s-6)]">
+      {{ range . }}
         <a href="{{ .href }}" class="u-label u-link text-ink u-tap">{{ .label }}</a>
       {{ end }}
     </div>
+    {{ end }}
   </div>
 </section>
 {{ end }}

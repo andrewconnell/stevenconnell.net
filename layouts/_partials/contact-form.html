@@ -1,0 +1,49 @@
+{{/* The form posts to the cf-emailsender Worker in the andrewconnell.com
+     repo. Limits and field names match its src/validate.ts. */}}
+{{- $input := "block w-full bg-transparent text-ink border-0 border-b border-line-strong rounded-none px-0 py-[var(--s-3)] focus:outline-none focus:border-ink focus:shadow-[0_1px_0_0_var(--ink-900)] aria-invalid:border-ink" -}}
+{{- $label := "u-label text-muted" -}}
+{{- $error := "u-caption text-ink empty:hidden mt-[var(--s-2)] mb-0" -}}
+<div data-contact>
+  <form action="{{ site.Params.contact.endpoint }}" method="post" novalidate hidden class="grid grid-cols-1 sm:grid-cols-2 gap-x-[var(--s-6)] gap-y-[var(--s-6)]">
+    <div>
+      <label for="contact-name" class="{{ $label }}">Name</label>
+      <input id="contact-name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="contact-name-error" data-missing="Please enter your name." class="{{ $input }}">
+      <p id="contact-name-error" class="{{ $error }}"></p>
+    </div>
+    <div>
+      <label for="contact-email" class="{{ $label }}">Email</label>
+      <input id="contact-email" name="email" type="email" required maxlength="200" autocomplete="email" aria-describedby="contact-email-error" data-missing="Please enter a valid email address." class="{{ $input }}">
+      <p id="contact-email-error" class="{{ $error }}"></p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="contact-subject" class="{{ $label }}">Subject (optional)</label>
+      <input id="contact-subject" name="subject" type="text" maxlength="200" class="{{ $input }}">
+    </div>
+    <div class="sm:col-span-2">
+      <label for="contact-message" class="{{ $label }}">Message</label>
+      <textarea id="contact-message" name="message" required maxlength="5000" rows="6" aria-describedby="contact-message-error" data-missing="Please enter a message." class="{{ $input }} resize-y"></textarea>
+      <p id="contact-message-error" class="{{ $error }}"></p>
+    </div>
+    {{/* People never see this field; a bot that fills it is ignored. */}}
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div data-turnstile class="sm:col-span-2 empty:hidden"></div>
+    <div class="sm:col-span-2 flex flex-wrap items-center gap-x-[var(--s-6)] gap-y-[var(--s-4)]">
+      <button type="submit" class="u-label min-h-[44px] px-[var(--s-6)] bg-invert text-on-invert border-0 cursor-pointer transition-opacity duration-[260ms] hover:opacity-70 disabled:opacity-50 disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">Send</button>
+      <p data-status role="status" class="u-caption text-secondary m-0 max-w-[40ch]"></p>
+    </div>
+  </form>
+  <div data-done hidden tabindex="-1" class="outline-none">
+    <p class="font-serif font-light text-h2 leading-[1.2] text-ink m-0">Thank you.</p>
+    <p class="u-prose mt-[var(--s-3)]">Your message has been sent.</p>
+  </div>
+  <noscript><p class="u-prose">This form needs JavaScript, for its spam check.</p></noscript>
+</div>
+{{- with resources.Get "js/contact-form.js" }}
+  {{- $opts := dict "minify" (not hugo.IsDevelopment) "params" (dict "siteKey" site.Params.contact.turnstileSiteKey) }}
+  {{- with . | js.Build $opts | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- end }}
+{{- end }}

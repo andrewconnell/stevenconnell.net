@@ -102,6 +102,13 @@ records:
     managed: false
     protected: imported, not yet reviewed
 
+  - name: "@"
+    type: TXT
+    content: google-site-verification=lgSXoZ3xWDVlA4D7uqGr0gpD4AhjIxXZ0nGtAvcQdnU
+    ttl: 1
+    comment: "Google Search Console domain verification; keep it, or access is lost - #8"
+    managed: true
+
   - name: _catalog._agents
     type: TXT
     content: url=https://stevenconnell.net/.well-known/ai-catalog.json

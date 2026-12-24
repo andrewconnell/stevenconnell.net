@@ -31,6 +31,13 @@ records:
     managed: false
     protected: "SPF: authorizes mail senders"
 
+  - name: _dmarc
+    type: TXT
+    content: v=DMARC1; p=reject; rua=mailto:bdfa575d9aca4315901c33e05dcf46ae@dmarc-reports.cloudflare.net
+    ttl: 1
+    comment: "[DMARC] How to handle email security failures & send reports to Cloudflare"
+    managed: true
+
   - name: autodiscover
     type: CNAME
     content: autodiscover.outlook.com

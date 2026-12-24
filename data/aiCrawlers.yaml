@@ -1,0 +1,59 @@
+# AI crawler policy, copied from andrewconnell.com (data/aiCrawlers.yaml
+# there explains each crawler). robots.txt writes one group per entry.
+# A crawler named in a group ignores the `*` group, so each group repeats
+# its own Content-Signal.
+contentSignalPolicy: 'ai-train=no, search=yes, ai-input=yes'
+
+groups:
+
+  - id: search
+    signal: 'search=yes'
+    rule: Allow
+    comment: 'search=yes - search indexes, including AI-backed ones.'
+    agents:
+      - OAI-SearchBot
+      - Claude-SearchBot
+      - PerplexityBot
+      - Claude-Web
+
+  - id: input
+    signal: 'ai-input=yes'
+    rule: Allow
+    comment: 'ai-input=yes - user-initiated fetches answering a live question.'
+    agents:
+      - ChatGPT-User
+      - Claude-User
+      - Perplexity-User
+
+  - id: training
+    signal: 'ai-train=no'
+    rule: Disallow
+    comment: 'ai-train=no - bulk collection for model training.'
+    agents:
+      - GPTBot
+      - ClaudeBot
+      - anthropic-ai
+      - CCBot
+      - Google-Extended
+      - Applebot-Extended
+      - Bytespider
+      - meta-externalagent
+      - FacebookBot
+      - Amazonbot
+      - Amzn-SearchBot
+      - Amzn-User
+      - TikTokSpider
+      - DeepseekBot
+      - xAI-Bot
+      - AI2Bot
+      - Ai2Bot-Dolma
+      - PanguBot
+      - Diffbot
+      - cohere-ai
+      - cohere-training-data-crawler
+      - Timpibot
+      - ImagesiftBot
+      - Webzio-Extended
+      - omgili
+      - omgilibot
+      - img2dataset

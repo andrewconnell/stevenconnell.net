@@ -17,7 +17,7 @@
       <h1 class="font-serif font-light text-ink m-0 leading-[1.02]"
           style="font-size:clamp(2rem,8vw,var(--t-display));letter-spacing:var(--track-tight)">{{ .Title }}</h1>
     </div>
-    <p class="u-prose m-0">{{ .Params.summary }}</p>
+    <p class="u-prose m-0">{{ .RawSummary }}</p>
   </header>
 
   {{ with $cover }}
@@ -26,7 +26,7 @@
     {{ $ledeMax := printf "max-width:min(100%%, calc(92svh * %.4f))" (div (float .Width) .Height) }}
     <figure class="m-0 w-full mx-auto flex flex-col gap-[var(--s-3)]" {{ if eq $ledeRatio "natural" }}style="{{ $ledeMax | safeCSS }}"{{ end }}>
       <div class="w-full bg-sunken overflow-hidden {{ if ne $ledeRatio "natural" }}aspect-[16/9]{{ end }}">
-        {{ partial "img.html" (dict "res" . "ratio" $ledeRatio "alt" $.Title "loading" "eager" "sizes" "100vw" "class" "w-full h-full object-cover block") }}
+        {{ partial "img.html" (dict "res" . "page" $ "ratio" $ledeRatio "alt" $.Title "loading" "eager" "sizes" "100vw" "class" "w-full h-full object-cover block") }}
       </div>
     </figure>
   {{ end }}
@@ -61,7 +61,7 @@
           {{ $fit := printf "max-width:min(100%%, calc(92svh * %.4f))" (div (float .Width) .Height) }}
           <figure class="m-0 w-full mx-auto flex flex-col gap-[var(--s-3)]" {{ if eq $ratio "natural" }}style="{{ $fit | safeCSS }}"{{ end }}>
             <div class="w-full bg-sunken overflow-hidden {{ if ne $ratio "natural" }}aspect-[{{ $ratio }}]{{ end }}">
-              {{ partial "img.html" (dict "res" . "ratio" $ratio "alt" (default "" $alt) "sizes" "100vw" "class" "w-full h-full object-cover block") }}
+              {{ partial "img.html" (dict "res" . "page" $ "ratio" $ratio "alt" (default "" $alt) "sizes" "100vw" "class" "w-full h-full object-cover block") }}
             </div>
             {{ with $caption }}<figcaption class="u-caption">{{ . }}</figcaption>{{ end }}
           </figure>

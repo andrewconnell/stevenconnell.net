@@ -2,7 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-{{ $desc := or .Description site.Params.description }}
-{{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+<meta name="description" content="{{ partial "func/page-description.html" . }}">
+{{ partial "social-meta.html" . }}
+{{ partial "json-ld.html" . }}
+{{ partial "agent-directive.html" . }}
 <link rel="preload" href="{{ "fonts/hanken-grotesk-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/newsreader-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

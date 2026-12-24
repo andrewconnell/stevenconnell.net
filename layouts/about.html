@@ -5,7 +5,7 @@
     {{ with $portrait }}
       <figure class="m-0 flex flex-col gap-[var(--s-3)]">
         <div class="w-full bg-sunken overflow-hidden aspect-[4/5]">
-          {{ partial "img.html" (dict "res" . "ratio" "4/5" "alt" "Portrait of Steven Connell" "sizes" "(min-width:1025px) 40vw, 90vw" "class" "w-full h-full object-cover block") }}
+          {{ partial "img.html" (dict "res" . "page" $ "ratio" "4/5" "alt" "Portrait of Steven Connell" "sizes" "(min-width:1025px) 40vw, 90vw" "class" "w-full h-full object-cover block") }}
         </div>
         {{ with $.Params.portraitCaption }}<figcaption class="u-caption">{{ . }}</figcaption>{{ end }}
       </figure>

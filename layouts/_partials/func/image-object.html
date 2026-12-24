@@ -1,0 +1,12 @@
+{{/* A schema.org ImageObject. Params: image, page, alt. The copyright
+     fields are left off an image listed in `imagesNotMine`. */}}
+{{- $w := math.Min 1800 .image.Width | int -}}
+{{- $img := partial "func/process-image.html" (dict "image" .image "page" .page "spec" (printf "resize %dx q82" $w)) -}}
+{{- $o := dict "@type" "ImageObject" "contentUrl" $img.Permalink "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
+{{- with .alt -}}{{- $o = merge $o (dict "caption" .) -}}{{- end -}}
+{{- if partial "func/image-is-ours.html" (dict "image" .image "page" .page) -}}
+  {{- with site.Params.imageCopyright -}}
+    {{- $o = merge $o (dict "copyrightNotice" .notice "creditText" .creator "creator" (dict "@id" (printf "%s#person" site.Home.Permalink))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $o -}}

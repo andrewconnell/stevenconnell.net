@@ -1,0 +1,12 @@
+{{- /* ARD capability catalog. Every entry is a claim: list only what exists. */ -}}
+{{- $host := (urls.Parse site.BaseURL).Hostname -}}
+{{- $urn := printf "urn:air:%s:content:" $host -}}
+{{- $entries := slice
+  (dict "identifier" (print $urn "llms-txt") "displayName" "llms.txt: index of every page for language models" "type" "text/plain" "url" ("llms.txt" | absURL)
+    "representativeQueries" (slice (printf "Who is %s?" site.Title) (printf "What work has %s made?" site.Title)))
+  (dict "identifier" (print $urn "llms-full-txt") "displayName" "llms-full.txt: every page in one file" "type" "text/plain" "url" ("llms-full.txt" | absURL)
+    "representativeQueries" (slice (printf "Give me the full text of %s" $host) (printf "Describe each of %s's fashion projects" site.Title)))
+  (dict "identifier" (print $urn "sitemap") "displayName" "sitemap.xml: every canonical URL" "type" "application/xml" "url" ("sitemap.xml" | absURL)
+    "representativeQueries" (slice (printf "List every page on %s" $host) (printf "Sitemap for %s" $host)))
+-}}
+{{- dict "specVersion" "0.1" "host" (dict "displayName" site.Title "identifier" $host) "entries" $entries | jsonify (dict "indent" "  " "noHTMLEscape" true) -}}

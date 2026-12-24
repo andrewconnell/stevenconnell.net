@@ -2,11 +2,11 @@
 
 Portfolio site for Steven Connell — fashion designer, senior at Savannah College of Art & Design (SCAD).
 
-Built with [Hugo](https://gohugo.io) (extended) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
+Built with [Hugo](https://gohugo.io) and [Tailwind CSS v4](https://tailwindcss.com). The design system theme is applied, driven by `assets/css/tokens/` + `layouts/`.
 
 ## Prerequisites
 
-- [Hugo extended](https://gohugo.io/installation/) v0.157+
+- [Hugo](https://gohugo.io/installation/) v0.173.1+ (the version CI uses is in `.github/workflows/deploy.yml`)
 - Node.js 22+
 
 ## Local development
@@ -29,6 +29,32 @@ npm run build      # production build to ./public
 - `assets/css/main.css` — Tailwind entry + design tokens (single place to restyle).
 - `static/CNAME` — custom domain marker for GitHub Pages.
 - `.github/workflows/deploy.yml` — CI build + deploy.
+
+## Image copyright
+
+The build writes the notice from `params.imageCopyright` in `hugo.yaml` into every image it resizes. Full-size originals are not published.
+
+List an image Steven does not own in the page's front matter, by file name or glob. A pattern that matches no image fails the build.
+
+```yaml
+imagesNotMine:
+  - "photo.jpg"
+```
+
+The deploy workflow runs `scripts/verify-image-copyright.py`, which fails if a published image has no notice. When you list an image in `imagesNotMine`, also pass the start of its file name to that script in `.github/workflows/deploy.yml`.
+
+## Search engines and AI agents
+
+| What | Where it comes from |
+| --- | --- |
+| Canonical URL, Open Graph and Twitter tags | `layouts/_partials/social-meta.html` |
+| JSON-LD structured data | `layouts/_partials/json-ld.html`, with facts from `params.person` in `hugo.yaml` |
+| Markdown version of each page (`index.md`) | `layouts/all.markdown.md` |
+| `llms.txt` and `llms-full.txt` | `layouts/home.llmstxt.txt`, `layouts/home.llmsfulltxt.txt` |
+| `/.well-known/ai-catalog.json` | `layouts/home.aicatalog.json` |
+| `robots.txt` AI policy: search and live answers allowed, model training not | `data/aiCrawlers.yaml` |
+
+While `params.noindex` is `true`, `robots.txt` blocks every crawler and the AI policy is not written.
 
 ## Deployment (GitHub Pages)
 

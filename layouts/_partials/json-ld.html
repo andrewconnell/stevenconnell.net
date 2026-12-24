@@ -1,0 +1,66 @@
+{{/* One schema.org graph per page. State only what the site shows. */}}
+{{- $home := site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $desc := partial "func/page-description.html" . -}}
+
+{{- $person := dict "@type" "Person" "@id" $personID "name" site.Title "url" $home "jobTitle" site.Params.person.jobTitle -}}
+{{- with site.Params.person.school -}}
+  {{- $person = merge $person (dict "affiliation" (dict "@type" "CollegeOrUniversity" "name" .name "url" .url)) -}}
+{{- end -}}
+{{- with site.Params.socials -}}
+  {{- $same := slice -}}{{- range . -}}{{- $same = $same | append .href -}}{{- end -}}
+  {{- $person = merge $person (dict "sameAs" $same) -}}
+{{- end -}}
+{{- with site.GetPage "/about" -}}
+  {{- $about := . -}}
+  {{- with .Resources.GetMatch (.Params.portrait | default "portrait.jpg") -}}
+    {{- $person = merge $person (dict "image" (partial "func/image-object.html" (dict "image" . "page" $about "alt" (printf "Portrait of %s" site.Title)))) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $website := dict "@type" "WebSite" "@id" $siteID "name" site.Title "url" $home "description" site.Params.description "inLanguage" site.Language.Locale "publisher" (dict "@id" $personID) -}}
+
+{{- $page := dict "@type" "WebPage" "@id" .Permalink "url" .Permalink "name" .Title "description" $desc "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $siteID) -}}
+{{- $graph := slice $person $website -}}
+
+{{- if .IsHome -}}
+  {{- $page = merge $page (dict "about" (dict "@id" $personID)) -}}
+{{- else if eq .Layout "about" -}}
+  {{- $page = merge $page (dict "@type" "ProfilePage" "mainEntity" (dict "@id" $personID)) -}}
+{{- else if and .IsSection (eq .Section "work") -}}
+  {{- $items := slice -}}
+  {{- range $i, $p := .Pages.ByWeight -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) -}}
+  {{- end -}}
+  {{- $page = merge $page (dict "@type" "CollectionPage" "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)) -}}
+{{- else if and .IsPage (eq .Section "work") -}}
+  {{- $workID := printf "%s#work" .Permalink -}}
+  {{- $images := slice -}}
+  {{- $p := . -}}
+  {{- range .Params.gallery -}}
+    {{- $alt := .alt | default .caption -}}
+    {{- with $p.Resources.GetMatch .src -}}
+      {{- $images = $images | append (partial "func/image-object.html" (dict "image" . "page" $p "alt" $alt)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $work := dict "@type" "CreativeWork" "@id" $workID "name" .Title "description" $desc "url" .Permalink "creator" (dict "@id" $personID) "mainEntityOfPage" (dict "@id" .Permalink) -}}
+  {{- with $images -}}{{- $work = merge $work (dict "image" .) -}}{{- end -}}
+  {{- with .Params.category -}}{{- $work = merge $work (dict "genre" .) -}}{{- end -}}
+  {{- if not .Date.IsZero -}}{{- $work = merge $work (dict "dateCreated" (.Date.Format "2006-01-02")) -}}{{- end -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $workID)) -}}
+  {{- $graph = $graph | append $work -}}
+{{- end -}}
+
+{{- if not .IsHome -}}
+  {{- $crumbs := slice -}}
+  {{- range $i, $p := (.Ancestors.Reverse | append .) -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add $i 1) "name" (cond $p.IsHome "Home" $p.Title) "item" $p.Permalink) -}}
+  {{- end -}}
+  {{- $crumbID := printf "%s#breadcrumb" .Permalink -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@id" $crumbID)) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $crumbID "itemListElement" $crumbs) -}}
+{{- end -}}
+
+{{- $graph = $graph | append $page -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

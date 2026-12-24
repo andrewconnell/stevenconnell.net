@@ -1,0 +1,22 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ .Params.statement }}
+
+## Pages
+
+- [Home]({{ .Permalink }}index.md): {{ site.Params.description }}
+{{ range site.RegularPages }}{{ if ne .Section "work" }}- [{{ .Title }}]({{ .Permalink }}index.md): {{ partial "func/page-description.html" . }}
+{{ end }}{{ end }}
+## Work
+
+{{ with site.GetPage "/work" }}- [{{ .Title }}]({{ .Permalink }}index.md): Every project.
+{{ range .Pages.ByWeight }}- [{{ .Title }}]({{ .Permalink }}index.md): {{ partial "func/page-description.html" . }}
+{{ end }}{{ end }}
+## Full text
+
+- [llms-full.txt]({{ "llms-full.txt" | absURL }}): Every page in one file.
+{{ with site.Params.imageCopyright }}
+Images are {{ .notice }} unless marked otherwise.
+{{ end -}}

@@ -1,5 +1,5 @@
 baseURL: "https://stevenconnell.net/"
-languageCode: "en-us"
+locale: "en-us"
 title: "Steven Connell"
 
 # Hugo generates robots.txt from layouts/robots.txt.
@@ -11,12 +11,31 @@ disableKinds:
   - taxonomy
   - term
 
+# Publish only the resized images, not the full-size originals: originals
+# carry no copyright notice, and no page links to them.
+cascade:
+  build:
+    publishResources: false
+
 params:
   description: "Portfolio of Steven Connell, fashion designer and SCAD senior."
   tagline: "Fashion designer."
   # Hidden while the design is in progress: adds a noindex meta tag and makes
   # robots.txt disallow all crawlers. Set to false at launch to go public.
   noindex: true
+  # Facts for structured data. Keep them in step with the About page.
+  person:
+    jobTitle: "Fashion designer"
+    school:
+      name: "Savannah College of Art and Design"
+      url: "https://www.scad.edu/"
+  # Written into every image the site publishes. No year: the notice is
+  # part of each image's file name, so a year would rename every image
+  # each January. List an image Steven does not own in the page's
+  # `imagesNotMine` front matter.
+  imageCopyright:
+    notice: "© Steven Connell"
+    creator: "Steven Connell"
 
 menu:
   main:
@@ -27,7 +46,37 @@ menu:
       pageRef: /about
       weight: 20
 
-# Hugo 0.158+ no longer allows the Tailwind CLI by default.
+# Markdown versions and indexes for AI agents.
+outputFormats:
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+    permalinkable: false
+  llmstxt:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  llmsfulltxt:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+  aicatalog:
+    mediaType: application/json
+    baseName: ai-catalog
+    path: .well-known
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [html, markdown, llmstxt, llmsfulltxt, aicatalog]
+  section: [html, markdown]
+  page: [html, markdown]
+
+# Hugo no longer allows the Tailwind CLI by default.
 security:
   exec:
     allow:

@@ -102,6 +102,26 @@ records:
     managed: false
     protected: imported, not yet reviewed
 
+  - name: _catalog._agents
+    type: TXT
+    content: url=https://stevenconnell.net/.well-known/ai-catalog.json
+    ttl: 300
+    comment: "ARD capability catalog pointer - #17"
+    managed: true
+
+  - name: _index._agents
+    type: SVCB
+    data:
+      priority: 1
+      target: stevenconnell.net.
+      params:
+        alpn:
+          - h2
+        port: 443
+    ttl: 300
+    comment: "DNS-AID agent discovery entrypoint - #17"
+    managed: true
+
   - name: _dmarc
     type: TXT
     content: v=DMARC1; p=reject; pct=100; rua=mailto:f72b386eabc946bcb765119f890cfdf8@dmarc-reports.cloudflare.net

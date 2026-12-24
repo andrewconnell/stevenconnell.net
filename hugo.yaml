@@ -29,6 +29,11 @@ params:
     school:
       name: "Savannah College of Art and Design"
       url: "https://www.scad.edu/"
+  # Shown in the footer and on the Contact page, and listed as Steven's
+  # profiles in structured data.
+  socials:
+    - label: "Instagram"
+      href: "https://www.instagram.com/stt3voo/"
   # The contact form. The Worker behind the endpoint is `cf-emailsender` in
   # the andrewconnell.com repo. The site key is public.
   contact:

@@ -99,6 +99,6 @@ scripts/cloudflare-rules.py --apply   # change it
 
 ## Roadmap
 
-- Add Steven's bio details to `content/about/index.md`, and social links as `params.socials` in `hugo.yaml`.
+- Add Steven's bio details to `content/about/index.md`.
 - Add remaining projects with `hugo new work/<slug>/index.md` (see `archetypes/work.md`).
 - At launch: set `params.noindex: false` in `hugo.yaml` to go public.

@@ -2,7 +2,7 @@
   <a href="{{ site.Home.RelPermalink }}"
      class="inline-block font-serif font-light text-h3 leading-none text-ink u-link"
      style="letter-spacing:0.01em">{{ site.Title }}</a>
-  <nav class="flex gap-[var(--s-6)] items-baseline">
+  <nav aria-label="Main" class="flex gap-[var(--s-6)] items-baseline">
     {{ range site.Menus.main }}
       {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
       {{ $u := .URL }}{{ with .Page }}{{ $u = .RelPermalink }}{{ end }}

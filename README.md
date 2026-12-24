@@ -60,7 +60,7 @@ The deploy workflow runs `scripts/verify-image-copyright.py`, which fails if a p
 | `/.well-known/ai-catalog.json` | `layouts/home.aicatalog.json` |
 | `robots.txt` AI policy: search and live answers allowed, model training not | `data/aiCrawlers.yaml` |
 
-While `params.noindex` is `true`, `robots.txt` blocks every crawler and the AI policy is not written.
+To hide the site, set `params.noindex` to `true` in `hugo.yaml`. `robots.txt` then blocks every crawler and leaves out the AI policy.
 
 ## Deployment (GitHub Pages)
 
@@ -101,4 +101,3 @@ scripts/cloudflare-rules.py --apply   # change it
 
 - Add Steven's bio details to `content/about/index.md`.
 - Add remaining projects with `hugo new work/<slug>/index.md` (see `archetypes/work.md`).
-- At launch: set `params.noindex: false` in `hugo.yaml` to go public.

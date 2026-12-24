@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "agent-directive.html" . }}
 {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ partial "func/page-description.html" . }}">
 {{ partial "social-meta.html" . }}
 {{ partial "json-ld.html" . }}
-{{ partial "agent-directive.html" . }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="preload" href="{{ "fonts/hanken-grotesk-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

@@ -162,8 +162,8 @@ records:
       weight: 1
     ttl: 3600
     comment: M365 - Skype for Business - user to user communication - aconn.me/KIMPc4
-    managed: false
-    protected: imported, not yet reviewed
+    managed: true
+    state: absent
 
   - name: _sipfederationtls
     type: SRV
@@ -220,8 +220,8 @@ records:
     proxied: false
     ttl: 3600
     comment: M365 - Skype for Business - sign-in & connect users to service - aconn.me/KIMPc4
-    managed: false
-    protected: imported, not yet reviewed
+    managed: true
+    state: absent
 
   - name: selector1._domainkey
     type: CNAME
@@ -247,8 +247,8 @@ records:
     proxied: false
     ttl: 3600
     comment: M365 - Skype for Business - sign-in & connect users to service - aconn.me/KIMPc4
-    managed: false
-    protected: imported, not yet reviewed
+    managed: true
+    state: absent
 
   - name: www
     type: CNAME

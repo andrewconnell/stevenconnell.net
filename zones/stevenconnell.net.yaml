@@ -87,6 +87,14 @@ records:
     protected: delivers mail for the domain
 
   - name: "@"
+    type: MX
+    content: stevenconnell-net.l-v1.mx.microsoft
+    priority: 20
+    ttl: 1
+    comment: M365 DNSSEC mail host - becomes the only MX before DANE is on
+    managed: true
+
+  - name: "@"
     type: TXT
     content: v=spf1 include:spf.protection.outlook.com -all
     ttl: 1

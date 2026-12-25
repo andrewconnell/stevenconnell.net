@@ -1,5 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/andrewconnell/zonekeeper/v1/schema/zone.schema.json
 
+# Redirect rules live in the Cloudflare dashboard (Rules > Redirect Rules).
+# Zonekeeper does not manage them. Checked 2026-12-25:
+# - all requests: 301 to https://www.stevenconnell.net
+# - disabled: 301 to https://stevenconnell.net/
+# Rules run only on proxied hostnames, so keep a proxied record for each one.
+
 zone: bystevenconnell.com
 zoneId: 3de8132ec23be528932b251dc2b93d01
 credential: default

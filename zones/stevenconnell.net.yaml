@@ -81,15 +81,14 @@ records:
   - name: "@"
     type: MX
     content: stevenconnell-net.mail.protection.outlook.com
-    priority: 0
+    priority: 30
     ttl: 1
-    managed: false
-    protected: delivers mail for the domain
+    managed: true
 
   - name: "@"
     type: MX
     content: stevenconnell-net.l-v1.mx.microsoft
-    priority: 20
+    priority: 0
     ttl: 1
     comment: M365 DNSSEC mail host - becomes the only MX before DANE is on
     managed: true

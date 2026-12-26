@@ -34,6 +34,8 @@ params:
   socials:
     - label: "Instagram"
       href: "https://www.instagram.com/stt3voo/"
+    - label: "TikTok"
+      href: "https://www.tiktok.com/@sttevvoo"
   # The contact form. The Worker behind the endpoint is `cf-emailsender` in
   # the andrewconnell.com repo. The site key is public.
   contact:

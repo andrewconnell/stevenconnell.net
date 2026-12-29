@@ -84,13 +84,14 @@ records:
     priority: 30
     ttl: 1
     managed: true
+    state: absent
 
   - name: "@"
     type: MX
     content: stevenconnell-net.l-v1.mx.microsoft
     priority: 0
-    ttl: 1
-    comment: M365 DNSSEC mail host - becomes the only MX before DANE is on
+    ttl: 3600
+    comment: M365 DNSSEC mail host - the only MX, required for DANE
     managed: true
 
   - name: "@"
